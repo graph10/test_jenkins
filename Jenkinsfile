@@ -5,13 +5,13 @@ pipeline {
     stage('Test')  { steps { sh 'echo test' } }
     stage('Build') {
       steps {
-        sh 'echo building image'
-        // Несколько шагов в одной стадии
+        echo 'Building out/app.txt'
         sh '''
           set -eu
           mkdir -p out
           echo "artifact" > out/app.txt
         '''
+        archiveArtifacts artifacts: 'out/*.txt'
       }
     }
     stage('Publish') { steps { sh 'echo publish' } }
